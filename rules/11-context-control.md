@@ -18,7 +18,7 @@ Long context costs money, hides the instruction that matters, and carries privat
 4. Works to a stated **context budget**. Start with the current brief, acceptance and primary evidence. Open another source for a named gap. Record the reason for expanding a self-set budget. If more context needs new access, more spend or a change to the owner's limits, ask for that change.
 5. Updates the record at each checkpoint: after acceptance is agreed, after each substantial step, before a session ends and before handing over.
 6. Marks superseded decisions as superseded. It does not delete them.
-7. Starts a fresh session for a distinct task, or when the current one has grown noisy. Start from the record, check its revision against the current state, and reopen only the sources needed for the next action.
+7. Starts a fresh session for a distinct task, or when the current one has grown noisy. Start from the record, check its revision against the current state, and reopen only the sources needed for the next action. Every turn re-reads the whole context, so a session that has grown large costs that much on every turn: set a size, such as a quarter of the model's window, past which a new task goes to a fresh session. A side session starts fresh with a short brief, never as a fork of a long one, because a fork copies the whole context. In one owner's three weeks of work, the half of model calls made with more than 250,000 tokens of context took 70% of the context tokens read.
 
 ## What a person does
 
