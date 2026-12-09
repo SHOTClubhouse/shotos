@@ -23,6 +23,8 @@ For a proposal and handoff, add both Contextual Proposal and Success Handoff to 
 | Codex | `.agents/skills/decision-brief/SKILL.md` |
 | Claude Code | `.claude/skills/decision-brief/SKILL.md` |
 
+Cursor and Grok Build also load skills from `.claude/skills`, so the Claude Code path serves them too.
+
 4. Open the project root in your tool and start a fresh session.
    - **Codex desktop.** For a new project, open the project picker above the composer and choose **New project**. Name it, use **Add folder** under **Source folders** to select the project root, then choose **Create project**. Review any folder trust prompt before continuing. In the new chat, type `$decision` and select **Decision Brief** from the project skill picker.
    - **Claude Code in VS Code.** With the [Claude Code extension](https://code.claude.com/docs/en/vs-code) installed, use **File → Open Folder** to open the project root. Open the Claude Code panel and type `/decision-brief` in its prompt box. Select the project skill there.

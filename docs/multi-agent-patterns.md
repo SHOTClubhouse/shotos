@@ -2,7 +2,7 @@
 
 One agent doing everything is the simplest set-up and the right default. Add a second agent only when it buys something you can name: an independent check, a cheaper model for bulk work, a capability the first one lacks, or time saved by running in parallel. Every pattern below keeps the [four rules](controls.md): one named person owns the result, every agent gets the same acceptance card, and nobody claims more than they can show.
 
-The patterns are runtime-neutral. The examples use runtimes people commonly mix today: Claude Code, Codex, Gemini (for example in Antigravity), and image or video models reached through a model router (for example MiniMax models). Swap in whatever you use.
+The patterns are runtime-neutral. The examples use runtimes people commonly mix today: Claude Code, Codex, Grok Build, Cursor, Gemini (for example in Antigravity), and image or video models reached through a model router (for example MiniMax models). Swap in whatever you use.
 
 ## Pattern 1: one does, one checks
 
@@ -89,6 +89,16 @@ Several agents work on independent pieces at once, each in its own folder or bra
 - Workers never edit the same file.
 - The supervisor integrates and runs the checks; a person accepts.
 - Set explicit limits: number of workers, time, cost.
+
+## Pattern 6: several runtimes on one machine
+
+Many people now have two or three agent runtimes installed side by side, for example Claude Code, Codex and Grok Build, or one of them inside Cursor. Treat them as peers rather than a main tool and some extras.
+
+- **Give them one set of instructions and skills.** Each runtime reads its own files: `CLAUDE.md` and `.claude/skills` for Claude Code, `AGENTS.md` and `.agents/skills` for Codex. Cursor and Grok Build also read the Claude Code files. Keep one source and copy or generate the rest, so the rules never differ between them.
+- **The one you are working in leads.** It scopes, builds and verifies. The others review against the same acceptance card, or take a bounded piece of work with its own brief.
+- **Route by what each does well on your work.** Keep a small table of which runtime you send each kind of job to, and the evidence for it. For example, one runtime might draft and hold the context, another review code before a merge, and a third give a third view on a high-risk decision or run bulk research on a separate plan. Change the table when your own results change, not when a reputation does.
+- **Call the others from a script, not a chat.** A fresh process per review, rooted in the project folder, with the prompt, the output and a receipt saved as files. The receipt records which runtime ran, the model if known, and whether the run stayed inside its plan.
+- **Check each provider's data terms before giving it sensitive data.** Runtimes on the same machine can usually read the same folders. Their providers' data terms still differ, so decide per provider what it may see.
 
 ## Choosing the runtime for each job
 
