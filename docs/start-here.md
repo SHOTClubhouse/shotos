@@ -18,6 +18,10 @@ Three things hold SHOTos together.
 
 **Six stages for work that matters.** Scope, Hypothesise, Operate, Track, Own, and Sustain and Scale. Small jobs use one stage. A change that someone will rely on moves through all six, and each stage ends with a decision a person makes. [The six stages in detail](framework.md)
 
+![Six stages. After Track, hand over, try a different idea, wait for more information or stop. Each new team starts with its own problem.](images/six-stages.svg)
+
+The flow is not a straight line. At Track a named person decides to continue, go back and test a different bet, stop, or hold until the missing evidence arrives. Stopping is a valid result.
+
 **One brief, read first.** You describe your organisation, your people, your limits and the numbers you rely on once. Wherever the working agreement is loaded, every skill reads the brief before it asks you anything. See the next section.
 
 ## Write one brief
