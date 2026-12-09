@@ -8,7 +8,20 @@
 
 **Receiving lead**
 
-**Current stage and next decision date**
+## Where it stands
+
+Keep this block current. It is the first thing a reader sees, so it says where the work is today, not where it should be. Write "not measured" where there is no number yet, and give every number a source and the date you read it.
+
+| Current stage | Starting count | Latest count | Target | Last decision | Owner | Next action and date |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+- **Current stage:** one of Scope, Hypothesise, Operate, Track, Own, Sustain and Scale.
+- **Starting count:** the baseline, with its source and date, or "not measured" and who will collect it by when.
+- **Latest count:** the same measure now, from the same source, with its date.
+- **Target:** the agreed acceptance level from Hypothesise, or "not agreed".
+- **Last decision:** continue, pivot, stop or hold, who made it and when. A hold names the missing evidence.
+- **Owner and next action:** one named person and one dated action.
 
 Use this record for a change that crosses stages. For a bounded task, use the relevant stage and keep the result with the existing task.
 
