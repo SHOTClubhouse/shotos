@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery pilot review | SHOTos example</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f5ef; color: #18251f; font: 1rem/1.55 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 52rem); margin: clamp(2rem, 7vw, 6rem) auto; }
+    header { border-top: 5px solid #22674b; padding-top: 1.5rem; margin-bottom: 2rem; }
+    h1 { font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1.05; letter-spacing: -.045em; margin: .6rem 0; }
+    h2 { font-size: 1.35rem; margin: 0 0 .5rem; }
+    p { margin: .5rem 0; }
+    .context { font-size: .88rem; color: #45564d; }
+    fieldset { margin: 0 0 1.5rem; padding: 0; border: 0; }
+    legend { font-weight: 700; margin-bottom: .7rem; }
+    .options { display: flex; flex-wrap: wrap; gap: .55rem; }
+    label { background: #fff; border: 1px solid #82938a; padding: .6rem .8rem; border-radius: .5rem; cursor: pointer; }
+    label:has(:checked) { background: #dbece0; border-color: #22674b; }
+    label:has(:focus-visible) { outline: 2px solid #146a9d; outline-offset: 3px; }
+    input { margin: 0 .35rem 0 0; accent-color: #22674b; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .75rem; margin: .75rem 0 1.5rem; }
+    dl div { background: #fff; border: 1px solid #d1dbd4; border-radius: .65rem; padding: 1rem; }
+    dt { font-weight: 650; }
+    dd { margin: .25rem 0 0; }
+    .actual { display: block; font-size: 1.35rem; font-weight: 750; }
+    .decision { background: #143c32; color: #fff; padding: 1.3rem; border-radius: .65rem; }
+    .decision h2 { color: #d1f3d7; }
+    footer { margin-top: 1.5rem; color: #45564d; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="context">SHOTos · Fictional example</p>
+      <h1>Review a small delivery pilot</h1>
+      <p>A product team is testing AI-assisted release notes for one week. A note counts when the editor approves it and its change ticket is linked. The delivery lead decides what happens next.</p>
+    </header>
+
+    <fieldset>
+      <legend>Choose how the pilot went</legend>
+      <div class="options">
+        <label><input type="radio" name="scenario" value="withinPlan" checked>Within plan</label>
+        <label><input type="radio" name="scenario" value="reviewBottleneck">Review bottleneck</label>
+        <label><input type="radio" name="scenario" value="evidenceMissing">Evidence missing</label>
+      </div>
+    </fieldset>
+
+    <section aria-labelledby="measures-title">
+      <h2 id="measures-title">Agreed plan and actuals</h2>
+      <dl>
+        <div>
+          <dt>Accepted notes</dt>
+          <dd><span class="actual" id="accepted">6</span>Target of 6</dd>
+        </div>
+        <div>
+          <dt>Cash cost</dt>
+          <dd><span class="actual" id="cost">£18</span>Budget of £30</dd>
+        </div>
+        <div>
+          <dt>Editor time</dt>
+          <dd><span class="actual" id="review">1.5 hours</span>Limit of 2 hours</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="decision" aria-live="polite" aria-atomic="true" aria-labelledby="decision-title">
+      <h2 id="decision-title">Continue for one cycle</h2>
+      <p id="reason">The editor approved all six notes, the tickets are linked, and both limits were met.</p>
+      <p><strong>Delivery lead</strong> · <span id="next">Repeat the pilot next week using the same acceptance rule and limits.</span></p>
+    </section>
+
+    <footer>At your own review, record the actuals, evidence links and decision in the programme record you already use.</footer>
+    <noscript><p>Enable JavaScript to try the other two outcomes.</p></noscript>
+  </main>
+  <script>
+    const scenarios = {
+      withinPlan: {
+        accepted: '6',
+        cost: '£18',
+        review: '1.5 hours',
+        title: 'Continue for one cycle',
+        reason: 'The editor approved all six notes, the tickets are linked, and both limits were met.',
+        next: 'Repeat the pilot next week using the same acceptance rule and limits.'
+      },
+      reviewBottleneck: {
+        accepted: '4',
+        cost: '£18',
+        review: '3 hours',
+        title: 'Change the pilot',
+        reason: 'Four notes passed and two still need review. Editing took an hour more than planned.',
+        next: 'Test a shorter draft template with the editor and keep the same acceptance rule.'
+      },
+      evidenceMissing: {
+        accepted: 'Unverified',
+        cost: '£18',
+        review: '1.5 hours',
+        title: 'Hold for evidence',
+        reason: 'Six drafts exist. Approval records and ticket links are missing, so the accepted count is unknown.',
+        next: 'Get the editor sign-offs and link the tickets before making the delivery decision.'
+      }
+    };
+    const fields = {
+      accepted: 'accepted',
+      cost: 'cost',
+      review: 'review',
+      title: 'decision-title',
+      reason: 'reason',
+      next: 'next'
+    };
+
+    document.querySelectorAll('input[name="scenario"]').forEach(option => {
+      option.addEventListener('change', () => {
+        const scenario = scenarios[option.value];
+        for (const [key, id] of Object.entries(fields)) {
+          document.getElementById(id).textContent = scenario[key];
+        }
+      });
+    });
+  </script>
+</body>
+</html>

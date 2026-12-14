@@ -20,7 +20,7 @@ Three things hold SHOTos together.
 
 ![Six stages. After Track, hand over, try a different idea, wait for more information or stop. Each new team starts with its own problem.](images/six-stages.svg)
 
-The flow is not a straight line. At Track a named person decides to continue, go back and test a different bet, stop, or hold until the missing evidence arrives. Stopping is a valid result.
+The flow is not a straight line. At Track a named person decides to continue, go back and test a different bet, stop, or hold until the missing evidence arrives. Stopping is a valid result. Try the [small delivery pilot](../examples/README.md#practise-with-fictional-work) to see how the target, cash limit and review time carry into that decision.
 
 **One brief, read first.** You describe your organisation, your people, your limits and the numbers you rely on once. Wherever the working agreement is loaded, every skill reads the brief before it asks you anything. See the next section.
 
