@@ -15,6 +15,7 @@ Choose a job and run it in your usual assistant or with the installed skills. Gi
 | Hand over an operational pilot | [Invoice-query exercise](../docs/guides/invoice-query-exercise.md) | A reviewer checks exceptions, a receiving lead runs independently, and the next site starts with its own baseline. |
 | Build and verify a public preview | [Northbank club website](northbank-club/README.md) | Visitors can use the home and open-day journeys and the public revision matches the intended release. |
 | Prepare a campaign and hand over its review | [Northbank campaign review](northbank-club/campaign-review.md) | The page and artwork carry one approved action. A venue change triggers a fresh check and the operator records which revision can go forward. |
+| Review delivery against a budget | [Delivery pilot review](delivery-review/index.html) | See how accepted work, cash and review time drive a decision. Download the HTML and open it in a browser. |
 
 For the full six-stage sequence, follow the [Harbourside walkthrough](../docs/walkthrough.md).
 
